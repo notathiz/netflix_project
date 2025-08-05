@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie & Series Catalog</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <div class="container mx-auto py-8 px-4">
+        <header class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold">🎬 Movie & Series Catalog</h1>
+            <form method="post" action="/logout">
+                <button class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Logout</button>
+            </form>
+        </header>
+
+        <form method="get" action="/search" class="mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <input name="title" type="text" placeholder="Title" class="p-2 border rounded">
+                <input name="genre" type="text" placeholder="Genre" class="p-2 border rounded">
+                <select name="rating" class="p-2 border rounded">
+                    <option value="">Rating</option>
+                    <option value="G">G</option>
+                    <option value="PG">PG</option>
+                    <option value="PG-13">PG-13</option>
+                    <option value="R">R</option>
+                </select>
+                <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Search</button>
+            </div>
+        </form>
+
+        <section>
+            {% if results %}
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for movie in results %}
+                        <div class="bg-white shadow-lg rounded-xl overflow-hidden">
+                            <div class="p-4 space-y-2">
+                                <h2 class="text-xl font-semibold">{{ movie.title }}</h2>
+                                <p class="text-sm text-gray-600"><strong>Type:</strong> {{ movie.type or "-" }}</p>
+                                <p class="text-sm text-gray-600"><strong>Director:</strong> {{ movie.director or "-" }}</p>
+                                <p class="text-sm text-gray-600"><strong>Cast:</strong> {{ movie.cast or "-" }}</p>
+                                <p class="text-sm text-gray-600"><strong>Country:</strong> {{ movie.country or "-" }}</p>
+                                <p class="text-sm text-gray-600"><strong>Date Added:</strong> {{ movie.date_added.strftime('%Y-%m-%d') if movie.date_added else "-" }}</p>
+                                <p class="text-sm text-gray-600"><strong>Release Year:</strong> {{ movie.release_year or "-" }}</p>
+                                <p class="text-sm text-gray-600"><strong>Rating:</strong> {{ movie.rating or "-" }}</p>
+                                <p class="text-sm text-gray-600"><strong>Duration:</strong> {{ movie.duration or "-" }}</p>
+                                <p class="text-sm text-gray-600"><strong>Genres:</strong> {{ movie.listed_in or "-" }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-gray-600">No movies or series found. Try adjusting your filters.</p>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>
